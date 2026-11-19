@@ -51,7 +51,7 @@ static void timer3_isr(void) {
     should_print = true;
 
     mgba_printf("waiting");
-    while(!(IF & BIT(IRQ_KEYPAD))) ;
+    /*while(!(IF & BIT(IRQ_KEYPAD))) ;*/
     mgba_printf("got it");
     /*interrupt_toggle(IRQ_KEYPAD, false);*/
     /*interrupt_toggle(IRQ_KEYPAD, true);*/
@@ -83,7 +83,7 @@ void AgbMain(void) {
     interrupt_toggle(IRQ_TIMER3, true);
     interrupt_handler(IRQ_TIMER3, timer3_isr);
 
-    linkcable_init();
+    linkcable_init(LINKCABLE_BYTE);
     /*linkcable_speed(LINKCABLE_BITRATE_MAX);*/
 
     display_config(3);
