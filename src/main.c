@@ -69,7 +69,7 @@ void AgbMain(void) {
     interrupt_handler(IRQ_VBLANK, vblank);
 
     input_init(30, 2);
-    audio_init(AUDIO_MIXER);
+    audio_init(AUDIO_DIRECT);
     backup_init(BACKUP_SRAM);
 
     i32 x = 0, y = 0;
@@ -84,7 +84,6 @@ void AgbMain(void) {
     interrupt_handler(IRQ_TIMER3, timer3_isr);
 
     linkcable_init(LINKCABLE_BYTE);
-    /*linkcable_speed(LINKCABLE_BITRATE_MAX);*/
 
     display_config(3);
     display_blank(false);
@@ -142,14 +141,6 @@ void AgbMain(void) {
         if(input_repeat(KEY_A)) {
             /*out++;*/
             /*linkcable_send(-1, &out, 4);*/
-        }
-
-        if(input_repeat(KEY_START)) {
-            static i32 v = 0;
-            v ^= 1;
-            u32 speed = v ? 1024 : 4096;
-            mgba_printf("new speed: %d bps", speed);
-            linkcable_speed(speed);
         }
 
         /*u16 in[16];*/
