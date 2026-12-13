@@ -38,9 +38,6 @@ static void vblank(void) {
     performance_vblank();
 }
 
-#define IE *((vu16 *) 0x04000200)
-#define IF *((vu16 *) 0x04000202)
-
 static u32 received_bytes = 0;
 static i32 to_print_received;
 static bool should_print = false;
@@ -84,6 +81,12 @@ void AgbMain(void) {
     interrupt_handler(IRQ_TIMER3, timer3_isr);
 
     linkcable_init(LINKCABLE_BYTE);
+
+    /*profiler_start();*/
+    /*u8 buf[100];*/
+    /*linkcable_receive(NULL, buf, 100);*/
+    /*linkcable_broadcast(buf, 100);*/
+    /*mgba_printf("%d", profiler_stop());*/
 
     display_config(3);
     display_blank(false);
